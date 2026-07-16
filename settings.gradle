@@ -1,0 +1,2 @@
+rootProject.name = "VolumeShaker"
+include ':app'

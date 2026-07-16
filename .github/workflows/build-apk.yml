@@ -1,0 +1,37 @@
+name: Build Volume Shaker APK
+
+# Jab bhi main branch pe push karo, ya manually "Run workflow" dabao,
+# GitHub ka apna computer APK build karke deta hai — tumhare phone/PC pe
+# Android Studio install karne ki zaroorat nahi.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code checkout karo
+        uses: actions/checkout@v4
+
+      - name: Java (JDK 17) setup karo
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK setup karo
+        uses: android-actions/setup-android@v3
+
+      - name: Gradle setup karo
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Debug APK build karo
+        run: gradle assembleDebug --no-daemon
+
+      - name: APK ko artifact ke roop mein upload karo
+        uses: actions/upload-artifact@v4
+        with:
+          name: volume-shaker-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
